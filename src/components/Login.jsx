@@ -4,17 +4,22 @@ import { checkValidateData } from "../utils/validate";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  updateProfile,
 } from "firebase/auth";
 import { auth } from "../utils/Firebase";
+import { useNavigate } from "react-router-dom";
+
 const Login = () => {
   const [isSignInForm, setIsSignInForm] = useState(true);
   const [errorMessage, setErrorMessage] = useState(null);
+  const nameRef = useRef(null);
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
-
+  const navigate = useNavigate();
   const HandleButtonClick = () => {
     //Validate the form data
     console.log(emailRef.current.value, passwordRef.current.value);
+
     const email = emailRef.current.value;
     const password = passwordRef.current.value;
     const message = checkValidateData(email, password);
@@ -33,7 +38,22 @@ const Login = () => {
         .then((userCredential) => {
           // Signed up
           const user = userCredential.user;
+          updateProfile(user, {
+            displayName: nameRef.current.value,
+            photoURL: "https://example.com/jane-q-user/profile.jpg",
+          })
+            .then(() => {
+              // Profile updated!
+              // ...
+              navigate("/browse");
+            })
+            .catch((error) => {
+              // An error occurred
+              // ...
+              setErrorMessage(error.message);
+            });
           console.log("User signed up:", user);
+
           // ...
         })
         .catch((error) => {
@@ -54,6 +74,7 @@ const Login = () => {
           const user = userCredential.user;
           // ...
           console.log("User signed in:", user);
+          navigate("/browse");
         })
         .catch((error) => {
           const errorCode = error.code;
