@@ -3,6 +3,7 @@ import { signOut } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { removeUser } from "../utils/userSlice";
+import { LOGO } from "../utils/constants";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ const Header = () => {
         <div className="flex items-center gap-3">
           <img
             alt="User Icon"
-            src="https://occ-0-6503-3647.1.nflxso.net/dnm/api/v6/SO2HoVCx33X8phZh2pZZmQ4QgNY/AAAABS0-5tcG3qEiyRcClmZ5WjMs1kapKJs2RwnYLDiiSRyzrrpwvY-kGMNhSfaKvZCM9eRRUaQ8NII8ZD6R_xMx4HyyorMKzwY.png?r=b38"
+            src={LOGO}
             className="w-8 md:w-10 rounded cursor-pointer"
           />
 
