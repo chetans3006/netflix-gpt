@@ -10,13 +10,20 @@ const Header = () => {
   const user = useSelector((state) => state.user);
   const dispatch = useDispatch();
 
-  const handleSignOut = () => {
-    signOut(auth)
-      .then(() => {})
-      .catch((error) => {
-        console.error("Sign out error:", error);
-      });
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+
+      dispatch(removeUser());
+      navigate("/");
+
+      console.log("User signed out successfully");
+    } catch (error) {
+      console.error("Sign out error:", error);
+    }
   };
+
+  console.log("Header user:", user);
 
   return (
     <div className="absolute w-screen top-0 left-0 p-3 z-20 flex justify-between items-center">
@@ -30,11 +37,7 @@ const Header = () => {
       {/* User Section */}
       {user && (
         <div className="flex items-center gap-3">
-          <img
-            alt="User Icon"
-            src={LOGO}
-            className="w-8 md:w-10 rounded cursor-pointer"
-          />
+          <img alt="User Icon" src={LOGO} className="w-8 md:w-10 rounded" />
 
           <button
             onClick={handleSignOut}
