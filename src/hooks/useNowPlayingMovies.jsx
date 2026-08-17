@@ -19,11 +19,8 @@ const useNowPlayingMovies = () => {
 
       const json = await data.json();
 
-      console.log(json);
       dispatch(addNowPlayingMovies(json.results));
-    } catch (error) {
-      console.error("Error fetching movies:", error);
-    }
+    } catch (error) {}
   };
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import React from "react";
 
 const VideoTitle = ({ title, overview }) => {
   return (
-    <div className="pt-65 px-15 absolute text-white bg-linear-to-b from-black to-transparent w-full h-full">
+    <div className="pt-80 px-15 absolute text-white bg-linear-to-b from-black to-transparent w-full h-full">
       <h1 className="text-3xl font-bold ">{title}</h1>
       <p className="text-lg py-6 w-1/3">{overview}</p>
       <div className="flex  ">

@@ -18,7 +18,6 @@ const Login = () => {
   const navigate = useNavigate();
   const HandleButtonClick = () => {
     //Validate the form data
-    console.log(emailRef.current.value, passwordRef.current.value);
 
     const email = emailRef.current.value;
     const password = passwordRef.current.value;
@@ -52,7 +51,6 @@ const Login = () => {
               // ...
               setErrorMessage(error.message);
             });
-          console.log("User signed up:", user);
 
           // ...
         })
@@ -73,7 +71,6 @@ const Login = () => {
           // Signed in
           const user = userCredential.user;
           // ...
-          console.log("User signed in:", user);
           navigate("/browse");
         })
         .catch((error) => {

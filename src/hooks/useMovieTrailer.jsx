@@ -14,11 +14,9 @@ const useMovieTrailer = (movieId) => {
 
     const jsonData = await data.json();
 
-    console.log(jsonData);
 
     const trailer = jsonData.results.find((video) => video.type === "Trailer");
 
-    console.log(trailer);
 
     dispatch(addTrailerVideo(trailer));
   };
