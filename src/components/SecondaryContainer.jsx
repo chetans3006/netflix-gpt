@@ -8,7 +8,7 @@ const SecondaryContainer = () => {
   const movies = useSelector((store) => store.movies?.nowPlayingMovies);
   const popular = useSelector((store) => store.movies?.popularMovies);
   return (
-    <div>
+    <div className="-mt-40 bg-black">
       <MovieList Title="Now Playing" movies={movies} />
       <MovieList Title="Popular" movies={popular} />
       <MovieList Title="Top Rated" movies={movies} />
